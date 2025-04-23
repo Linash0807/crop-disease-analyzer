@@ -16,12 +16,10 @@ def encode_image_to_url(image):
 
 def analyze_image(image):
     image_url = encode_image_to_url(image)
-
     headers = {
         "Authorization": f"Bearer {API_KEY}",
         "Content-Type": "application/json"
     }
-
     messages = [
         {
             "role": "user",
@@ -43,12 +41,10 @@ def analyze_image(image):
             ]
         }
     ]
-
     payload = {
         "model": MODEL,
         "messages": messages
     }
-
     try:
         response = requests.post(API_URL, headers=headers, json=payload)
         result = response.json()
@@ -58,12 +54,10 @@ def analyze_image(image):
 
 demo = gr.Interface(
     fn=analyze_image,
-    inputs=gr.Image(type="pil", label="Upload Crop Image"),
-    outputs=gr.Textbox(label="Diagnosis & Treatment"),
-    title="Crop Disease Detector (Gemini-Powered)",
-    description="Upload a crop/plant image to detect diseases and get treatment advice using Gemini 2.0 Flash (OpenRouter)",
+    inputs=gr.Image(type="pil"),
+    outputs=gr.Textbox(),
+    title="Crop Disease Detector",
+    description="Upload an image of a plant/crop. This app uses Gemini to identify possible diseases and give treatment advice."
 )
 
-demo.add_api_route("/predict", analyze_image)  # Named API route for gradio_client
-
-demo.launch(share=True)  # Share link required for external access
+demo.launch(share=True)  # Required for public API access
